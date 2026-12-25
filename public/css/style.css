@@ -1,0 +1,564 @@
+
+/* GENERAL */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.container {
+    flex: 1;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.7rem 0;
+    background-color: white !important;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.navbar > .container-fluid {
+    flex: 0 0 100%;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fe424d !important;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.navbar-brand .fa-compass {
+    font-size: 2rem;
+}
+
+/* CATEGORY ICONS */
+
+.category-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 3rem;
+}
+
+.category-nav .nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    color: #717171;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.category-nav .nav-link i {
+    font-size: 1.4rem;
+}
+
+.category-nav .nav-link:hover,
+.category-nav .nav-link.active {
+    color: #222;
+    border-bottom-color: #222;
+}
+
+/* ACCOUNT LINKS */
+
+.account-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-left: auto;
+}
+
+.account-nav .nav-link {
+    color: #222;
+    font-weight: 500;
+}
+
+.host-link {
+    margin-right: 0.5rem;
+}
+
+/* SEARCH BAR */
+
+.navbar > .search-section {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    background-color: white;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: min(650px, 100%);
+    min-height: 75px;
+    padding: 0.5rem 0.6rem 0.5rem 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.2s;
+}
+
+.search-bar:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+.search-item {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 0 1rem;
+    border-right: 1px solid #ddd;
+}
+
+.search-item label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.search-item input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.85rem;
+}
+
+.search-btn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 50%;
+    background-color: #fe424d;
+    color: white;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background-color: #e31c5f;
+}
+
+/* LISTING CARDS */
+
+.card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top {
+    width: 100% !important;
+    border-radius: 1rem !important;
+    object-fit: cover !important;
+}
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text p {
+    font-weight: 400;
+}
+
+/* WISHLIST HEART */
+
+.wishlist-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+    padding: 0;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+.wishlist-btn:focus,
+.wishlist-btn:active,
+.wishlist-btn:focus-visible {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.heart-icon {
+    color: white;
+    font-size: 1.7rem;
+    filter: drop-shadow(0 2px 3px black);
+    transition: transform 0.2s ease;
+}
+
+.heart-icon:hover {
+    transform: scale(1.2);
+}
+
+.heart-icon.favorited {
+    color: #fe424d;
+}
+
+.card-img-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.wishlist-btn {
+    pointer-events: auto;
+}
+
+/* ADD AND EDIT BUTTONS */
+
+.add-btn,
+.submit-btn {
+    background-color: #fe424d !important;
+    border: none;
+    color: white;
+}
+/* Custom red buttons */
+.add-btn,
+.submit-btn {
+    background-color: #fe424d !important;
+    border: none;
+    color: white;
+}
+
+.add-btn:hover,
+.submit-btn:hover {
+    background-color: #e31c5f !important;
+    color: white;
+}
+/* ALL BUTTONS */
+
+.btn,
+.btn-dark,
+.btn-outline-dark {
+    background-color: #fe424d !important;
+    border: 1px solid #fe424d !important;
+    color: white !important;
+    margin: 0;
+}
+
+.btn:hover,
+.btn-dark:hover,
+.btn-outline-dark:hover {
+    background-color: #e31c5f !important;
+    border-color: #e31c5f !important;
+    color: white !important;
+}
+
+.add-btn,
+.submit-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+    color: white !important;
+}
+
+/* SHOW LISTING */
+
+.show-img {
+    height: 30vh;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0 3rem;
+}
+
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* REVIEWS */
+
+.review-card {
+    border: 1px solid #ddd !important;
+    border-radius: 1rem !important;
+    padding: 1rem !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* MAP */
+
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    margin: 15px;
+}
+
+/* FOOTER */
+
+.f-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 2rem 0;
+    margin-top: auto;
+    background-color: #ebebeb;
+    text-align: center;
+}
+
+.f-info-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.f-info-socials i {
+    font-size: 1.5rem;
+    color: #222;
+    cursor: pointer;
+}
+
+.f-info-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.f-info-links a {
+    color: #222;
+    text-decoration: none;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 991px) {
+    .category-nav {
+        align-items: stretch;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .category-nav .nav-link {
+        flex-direction: row;
+        justify-content: flex-start;
+        border-bottom: none;
+    }
+
+    .account-nav {
+        align-items: flex-start;
+        margin-top: 1rem;
+    }
+
+    .search-item {
+        padding: 0 0.5rem;
+    }
+
+    .search-item input {
+        font-size: 0.72rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar > .search-section {
+        padding: 0.8rem;
+    }
+
+    .search-item label {
+        font-size: 0.7rem;
+    }
+
+    .search-item input {
+        font-size: 0.65rem;
+    }
+
+    .search-bar {
+        min-height: 65px;
+        padding-left: 0.5rem;
+    }
+
+    .search-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+.date-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-inputs input {
+    width: 50%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    background: transparent;
+}
+
+.date-inputs span {
+    color: #999;
+}
+.search-item select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+}
+.booking-card {
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.booking-card h4 {
+    font-weight: 600;
+}
+
+.booking-card .form-control,
+.booking-card .form-select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.estimated-price {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+
+.estimated-price h4 {
+    font-weight: 700;
+}
+
+.booking-card button {
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+}
+/* MY BOOKINGS */
+
+.booking-list-card {
+    border: 1px solid #ebebeb !important;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booking-list-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.booking-list-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 0 !important;
+}
+
+.booking-list-card .card-body {
+    padding: 20px !important;
+}
+
+.booking-list-card .card-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.booking-list-card p {
+    margin-bottom: 12px;
+}
+
+.booking-list-card .btn {
+    margin: 10px 0 0;
+}
+.booking-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.booking-actions .btn {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.booking-actions form {
+    flex: 1;
+}
+
+.booking-actions form button,
+.booking-actions > a {
+    width: 100%;
+}
+
+.booking-actions > a {
+    flex: 1;
+}
+.account-nav .nav-link {
+    color: #222;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.account-nav .nav-link:hover {
+    color: #fe424d;
+}
+ACCOUNT NAVIGATION
+
+.account-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.account-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #222;
+    font-weight: 500;
+    text-decoration: none;
+    margin: 0;
+}
+
+.account-nav .nav-link:hover {
+    color: #fe424d;
+}
+
+.category-nav {
+    flex: 1;
+    justify-content: center;
+}

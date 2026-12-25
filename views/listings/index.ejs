@@ -1,0 +1,60 @@
+<% layout("layout/boilerplate") %>
+
+    <%= success %>
+
+        <!-- <h3>All Listings</h3> -->
+        <div class="filters">
+            <div class="filter">
+
+            </div>
+        </div>
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4">
+
+            <% for(let listing of allListings) { %>
+
+                <div class="col">
+                    <div class="card h-100 listing-card">
+
+                        <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+
+                            <div class="position-relative">
+
+                                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image"
+                                    style="height: 20rem; object-fit: cover;" />
+
+                                <div class="card-img-overlay">
+                                    <% const isWishlisted=wishlist.includes(listing._id.toString()); %>
+
+                                        <button class="wishlist-btn" type="button" data-listing-id="<%= listing._id %>">
+                                            <i
+                                                class="<%= isWishlisted ? 'fa-solid favorited' : 'fa-regular' %> fa-heart heart-icon"></i>
+                                        </button>
+                                </div>
+
+                            </div>
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    <%= listing.title %>
+                                </h5>
+
+                                <p class="card-text">
+                                    ₹ <%= listing.price.toLocaleString("en-IN") %>
+                                </p>
+
+                                <p class="card-text">
+                                    <%= listing.description %>
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+                </div>
+
+                <% } %>
+
+        </div>
+        <script src="/js/wishlist.js"></script>

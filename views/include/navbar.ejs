@@ -1,0 +1,126 @@
+<% const currentCategory=typeof selectedCategory !=="undefined" ? selectedCategory : "All" ; %>
+
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+        <div class="container-fluid px-lg-5">
+
+            <!-- Logo -->
+            <a class="navbar-brand" href="/listings">
+                <i class="fa-regular fa-compass"></i>
+                <span class="brand-name">Wanderlust</span>
+            </a>
+
+            <!-- Mobile category toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#categoryMenu"
+                aria-controls="categoryMenu" aria-expanded="false" aria-label="Toggle categories">
+
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Categories -->
+            <div class="collapse navbar-collapse" id="categoryMenu">
+
+                <div class="navbar-nav category-nav mx-auto">
+
+                    <a class="nav-link <%= currentCategory === 'All' ? 'active' : '' %>" href="/listings">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <span>All</span>
+                    </a>
+
+                    <a class="nav-link <%= currentCategory === 'Homes' ? 'active' : '' %>"
+                        href="/listings?category=Homes">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Homes</span>
+                    </a>
+
+                    <a class="nav-link <%= currentCategory === 'Experiences' ? 'active' : '' %>"
+                        href="/listings?category=Experiences">
+                        <i class="fa-solid fa-umbrella-beach"></i>
+                        <span>Experiences</span>
+                    </a>
+
+                    <a class="nav-link <%= currentCategory === 'Services' ? 'active' : '' %>"
+                        href="/listings?category=Services">
+                        <i class="fa-solid fa-bell-concierge"></i>
+                        <span>Services</span>
+                    </a>
+
+                </div>
+
+                <!-- Right side -->
+    
+<!-- Right side -->
+<div class="navbar-nav ms-auto account-nav">
+
+    <a class="nav-link host-link" href="/listings/new">
+        Become a host
+    </a>
+
+    <% if (currUser) { %>
+
+        <a class="nav-link bookings-link" href="/bookings">
+            <i class="fa-solid fa-calendar-check"></i>
+            My Bookings
+        </a>
+
+        <a class="nav-link" href="/logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log out
+        </a>
+
+    <% } else { %>
+
+        <a class="nav-link" href="/signup">Sign up</a>
+        <a class="nav-link" href="/login">Log in</a>
+
+    <% } %>
+
+</div>
+
+
+        <!-- Search bar -->
+        <div class="search-section">
+
+            <form action="/listings" method="GET" class="search-bar">
+
+                <div class="search-item">
+                    <label>Where</label>
+                    <input type="text" name="destination" placeholder="Search destinations"
+                        value="<%= typeof destination !== 'undefined' ? destination : '' %>">
+                </div>
+
+                <div class="search-item">
+                    <label>When</label>
+
+                    <div class="date-inputs">
+                        <input type="date" name="checkIn" id="checkIn" aria-label="Check-in date">
+
+                        <span>–</span>
+
+                        <input type="date" name="checkOut" id="checkOut" aria-label="Check-out date">
+                    </div>
+                </div>
+
+                <div class="search-item">
+    <label>Who</label>
+
+<select name="guests" id="guests">
+    <option value="1" <%= typeof guests !== "undefined" && guests === "1" ? "selected" : "" %>>1 guest</option>
+    <option value="2" <%= typeof guests !== "undefined" && guests === "2" ? "selected" : "" %>>2 guests</option>
+    <option value="3" <%= typeof guests !== "undefined" && guests === "3" ? "selected" : "" %>>3 guests</option>
+    <option value="4" <%= typeof guests !== "undefined" && guests === "4" ? "selected" : "" %>>4 guests</option>
+    <option value="5" <%= typeof guests !== "undefined" && guests === "5" ? "selected" : "" %>>5 guests</option>
+    <option value="6" <%= typeof guests !== "undefined" && guests === "6" ? "selected" : "" %>>6 guests</option>
+    <option value="7" <%= typeof guests !== "undefined" && guests === "7" ? "selected" : "" %>>7 guests</option>
+    <option value="8" <%= typeof guests !== "undefined" && guests === "8" ? "selected" : "" %>>8 guests</option>
+    <option value="9" <%= typeof guests !== "undefined" && guests === "9" ? "selected" : "" %>>9 guests</option>
+    <option value="10" <%= typeof guests !== "undefined" && guests === "10" ? "selected" : "" %>>10 guests</option>
+</select>
+</div>
+                <button class="search-btn" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
+
+        </div>
+    </nav>

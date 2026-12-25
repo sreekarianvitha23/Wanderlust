@@ -1,0 +1,122 @@
+<% layout("layout/boilerplate") %>
+
+    <div class="container mt-5 mb-5">
+
+        <h2 class="mb-4">My Bookings</h2>
+
+        <% if (bookings.length===0) { %>
+
+            <div class="text-center mt-5">
+                <h4>No bookings yet!</h4>
+                <p class="text-muted">Your next adventure is waiting.</p>
+                <a href="/listings" class="btn btn-dark mt-2">
+                    Explore Listings
+                </a>
+            </div>
+
+            <% } else { %>
+
+                <div class="row row-cols-1 row-cols-md-2 g-4 justify-content-center">
+
+                    <% for (let booking of bookings) { %>
+
+                        <div class="col">
+                            <div class="card h-100 booking-list-card">
+
+                                <% if (booking.listing) { %>
+
+                                    <img src="<%= booking.listing.image.url %>" class="card-img-top"
+                                        alt="<%= booking.listing.title %>" style="height: 220px; object-fit: cover;">
+
+                                    <div class="card-body">
+
+                                        <h5 class="card-title">
+                                            <%= booking.listing.title %>
+                                        </h5>
+
+                                        <p class="text-muted">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                            <%= booking.listing.location %>,
+                                                <%= booking.listing.country %>
+                                        </p>
+
+                                        <hr>
+
+                                        <p>
+                                            <strong>Check-in:</strong>
+                                            <%= new Date(booking.checkIn).toLocaleDateString("en-IN") %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Check-out:</strong>
+                                            <%= new Date(booking.checkOut).toLocaleDateString("en-IN") %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Guests:</strong>
+                                            <%= booking.guests %>
+                                        </p>
+
+                                        <h5>
+                                            Total: ₹ <%= booking.totalPrice.toLocaleString("en-IN") %>
+                                        </h5>
+
+                                        <span class="badge bg-success">
+                                            <%= booking.status %>
+                                        </span>
+<div class="booking-actions">
+
+    <a href="/listings/<%= booking.listing._id %>"
+       class="btn btn-dark">
+        View Listing
+    </a>
+
+    <% if (booking.status === "Confirmed") { %>
+
+        <form action="/bookings/<%= booking._id %>/cancel"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+            <button type="submit" class="btn btn-danger">
+                Cancel Booking
+            </button>
+
+        </form>
+
+    <% } else { %>
+
+        <form action="/bookings/<%= booking._id %>/delete"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this booking permanently?');">
+
+            <button type="submit" class="btn btn-danger">
+                Delete Booking
+            </button>
+
+        </form>
+
+    <% } %>
+
+</div>
+                                    </div>
+
+                                    <% } else { %>
+
+                                        <div class="card-body">
+                                            <p class="text-muted">
+                                                This listing is no longer available.
+                                            </p>
+                                        </div>
+
+                                        <% } %>
+
+                            </div>
+                        </div>
+
+                        <% } %>
+
+                </div>
+
+                <% } %>
+
+    </div>
