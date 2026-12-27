@@ -18,27 +18,42 @@ const userRouter = require("./Routes/user.js");
 const bookingsRouter = require("./Routes/booking.js");
 
 const session = require("express-session");
+const MongoStore = require("connect-mongo").default;
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const dbUrl = process.env.ATLASDB_URL;
 const PORT = 8080;
 
-// EJS Mate
+// EJS configuration
 app.engine("ejs", ejsMate);
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
-// Middleware
+// Basic middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
+// MongoDB session store
+const store = MongoStore.create({
+    mongoUrl: dbUrl,
+    crypto: {
+        secret: process.env.SECRET
+    },
+    touchAfter: 24 * 3600
+});
+
+store.on("error", (err) => {
+    console.log("Error in Mongo session store:", err);
+});
+
 // Session configuration
 const sessionOptions = {
-    secret: process.env.SESSION_SECRET || "mysupersecretcode",
+    store: store,
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -60,7 +75,7 @@ passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
 
-// Flash messages and current user
+// Global EJS variables
 app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
@@ -68,37 +83,32 @@ app.use((req, res, next) => {
     next();
 });
 
-// Routes
+// Application routes
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
 app.use("/", bookingsRouter);
-//
 
-// Favicon request
+// Favicon
 app.get("/favicon.ico", (req, res) => {
     res.status(204).end();
 });
 
-// 404 handler
+// 404 handling
 app.use((req, res, next) => {
     console.log("UNMATCHED REQUEST:", req.method, req.originalUrl);
-    next();
-});
-
-app.use((req, res, next) => {
     next(new ExpressError(404, "Page not found"));
 });
 
-// Error handling middleware
+// Error handling
 app.use((err, req, res, next) => {
-    let { statusCode = 500 } = err;
+    const { statusCode = 500 } = err;
     res.status(statusCode).render("listings/error.ejs", { err });
 });
 
-// MongoDB connection and server startup
+// Database connection and server startup
 async function main() {
-    await mongoose.connect(MONGO_URL);
+    await mongoose.connect(dbUrl);
     console.log("MongoDB connection successful");
 
     app.listen(PORT, () => {
