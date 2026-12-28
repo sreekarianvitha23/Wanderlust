@@ -84,10 +84,16 @@ app.use((req, res, next) => {
 });
 
 // Application routes
+// Application routes
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
 app.use("/", bookingsRouter);
+
+// Homepage
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 // Favicon
 app.get("/favicon.ico", (req, res) => {
