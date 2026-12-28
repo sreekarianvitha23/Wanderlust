@@ -12,11 +12,13 @@ const methodOverride = require("method-override");
 
 const ExpressError = require("./utils/ExpressError.js");
 
+// Routers
 const listingsRouter = require("./Routes/listing.js");
 const reviewsRouter = require("./Routes/review.js");
 const userRouter = require("./Routes/user.js");
 const bookingsRouter = require("./Routes/booking.js");
 
+// Authentication and sessions
 const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
 const flash = require("connect-flash");
@@ -24,8 +26,9 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
+// Database configuration
 const dbUrl = process.env.ATLASDB_URL;
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 // EJS configuration
 app.engine("ejs", ejsMate);
@@ -83,17 +86,16 @@ app.use((req, res, next) => {
     next();
 });
 
-// Application routes
+// Homepage route
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 // Application routes
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", userRouter);
 app.use("/", bookingsRouter);
-
-// Homepage
-app.get("/", (req, res) => {
-    res.redirect("/listings");
-});
 
 // Favicon
 app.get("/favicon.ico", (req, res) => {
@@ -109,11 +111,18 @@ app.use((req, res, next) => {
 // Error handling
 app.use((err, req, res, next) => {
     const { statusCode = 500 } = err;
-    res.status(statusCode).render("listings/error.ejs", { err });
+
+    res.status(statusCode).render("listings/error.ejs", {
+        err
+    });
 });
 
 // Database connection and server startup
 async function main() {
+    if (!dbUrl) {
+        throw new Error("ATLASDB_URL is missing!");
+    }
+
     await mongoose.connect(dbUrl);
     console.log("MongoDB connection successful");
 
@@ -123,5 +132,5 @@ async function main() {
 }
 
 main().catch((err) => {
-    console.log("MongoDB connection error:", err);
+    console.log("Application startup error:", err);
 });
