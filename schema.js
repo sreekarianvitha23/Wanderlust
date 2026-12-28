@@ -10,6 +10,10 @@ module.exports.listingSchema = Joi.object({
          category: Joi.string()
             .valid("Homes", "Experiences", "Services")
             .required(),
+            maxGuests: Joi.number()
+    .integer()
+    .min(1)
+    .required(),
         image: Joi.object({
             url: Joi.string().allow("", null),
         }).optional(),

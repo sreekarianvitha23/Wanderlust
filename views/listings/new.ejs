@@ -1,129 +1,97 @@
-
 <% layout("layout/boilerplate") %>
 
-<div class="row">
-    <div class="col-8 offset-2">
-        <br><br>
-
-        <h3>Create a New Listing</h3>
-
-        <form action="/listings"
-              class="needs-validation"
-              method="POST"
-              novalidate
-              enctype="multipart/form-data">
-
-            <div class="mb-3">
-                <label for="title" class="form-label">Title</label>
-                <input
-                    type="text"
-                    name="listing[title]"
-                    placeholder="Enter title"
-                    class="form-control"
-                    id="title"
-                    required>
-                <div class="invalid-feedback">
-                    Please enter a title.
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label for="description" class="form-label">Description</label>
-                <textarea
-                    name="listing[description]"
-                    placeholder="Enter description"
-                    class="form-control"
-                    id="description"
-                    required></textarea>
-                <div class="invalid-feedback">
-                    Please enter a description.
-                </div>
-            </div>
-
-            <!-- Category -->
-            <div class="mb-3">
-                <label for="category" class="form-label">Category</label>
-                <select
-                    name="listing[category]"
-                    class="form-select"
-                    id="category"
-                    required>
-                    <option value="" selected disabled>
-                        Select a category
-                    </option>
-                    <option value="Homes">Homes</option>
-                    <option value="Experiences">Experiences</option>
-                    <option value="Services">Services</option>
-                </select>
-                <div class="invalid-feedback">
-                    Please select a category.
-                </div>
-            </div>
-
-            <div class="mb-3">
-                <label for="img" class="form-label">Image</label>
-                <input
-                    type="file"
-                    name="listing[image]"
-                    class="form-control"
-                    id="img"
-                    required>
-                <div class="invalid-feedback">
-                    Please upload an image.
-                </div>
-            </div>
-
-            <div class="row">
-
-                <div class="mb-3 col-md-4">
-                    <label for="price" class="form-label">Price</label>
-                    <input
-                        type="number"
-                        name="listing[price]"
-                        placeholder="Enter price"
-                        class="form-control"
-                        id="price"
-                        required>
-                    <div class="invalid-feedback">
-                        Please enter a valid price.
-                    </div>
-                </div>
-
-                <div class="mb-3 col-md-8">
-                    <label for="country" class="form-label">Country</label>
-                    <input
-                        type="text"
-                        name="listing[country]"
-                        placeholder="Enter country"
-                        class="form-control"
-                        id="country"
-                        required>
-                    <div class="invalid-feedback">
-                        Country should be valid.
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="mb-3">
-                <label for="location" class="form-label">Location</label>
-                <input
-                    type="text"
-                    name="listing[location]"
-                    placeholder="Enter location"
-                    class="form-control"
-                    id="location"
-                    required>
-                <div class="invalid-feedback">
-                    Please enter a location.
-                </div>
-            </div>
-
-            <button class="btn btn-dark add-btn">Add</button>
-
+    <div class="row">
+        <div class="col-8 offset-2">
             <br><br>
 
-        </form>
+            <h3>Create a New Listing</h3>
+
+            <form action="/listings" class="needs-validation" method="POST" novalidate enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" name="listing[title]" placeholder="Enter title" class="form-control" id="title"
+                        required>
+                    <div class="invalid-feedback">
+                        Please enter a title.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" placeholder="Enter description" class="form-control"
+                        id="description" required></textarea>
+                    <div class="invalid-feedback">
+                        Please enter a description.
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="listing[category]" class="form-select" id="category" required>
+                        <option value="" selected disabled>
+                            Select a category
+                        </option>
+                        <option value="Homes">Homes</option>
+                        <option value="Experiences">Experiences</option>
+                        <option value="Services">Services</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        Please select a category.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="img" class="form-label">Image</label>
+                    <input type="file" name="listing[image]" class="form-control" id="img" required>
+                    <div class="invalid-feedback">
+                        Please upload an image.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="maxGuests" class="form-label">
+                        Maximum Guests
+                    </label>
+
+                    <input type="number" name="listing[maxGuests]" id="maxGuests" class="form-control" min="1" value="2"
+                        required>
+                </div>
+                <div class="row">
+
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" name="listing[price]" placeholder="Enter price" class="form-control"
+                            id="price" required>
+                        <div class="invalid-feedback">
+                            Please enter a valid price.
+                        </div>
+                    </div>
+
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" name="listing[country]" placeholder="Enter country" class="form-control"
+                            id="country" required>
+                        <div class="invalid-feedback">
+                            Country should be valid.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="listing[location]" placeholder="Enter location" class="form-control"
+                        id="location" required>
+                    <div class="invalid-feedback">
+                        Please enter a location.
+                    </div>
+                </div>
+
+                <button class="btn btn-dark add-btn">Add</button>
+
+                <br><br>
+
+            </form>
+        </div>
     </div>
-</div>
-```
